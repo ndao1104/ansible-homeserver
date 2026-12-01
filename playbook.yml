@@ -220,3 +220,23 @@
         state: restarted
 
       
+
+    # ---------------------------------------------------------------
+    # 6. Automatic system updates
+    # ---------------------------------------------------------------
+    - name: Deploy system update script
+      ansible.builtin.template:
+        src: system-update.sh.j2
+        dest: /usr/local/bin/system-update.sh
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Schedule weekly system updates
+      ansible.builtin.cron:
+        name: "Weekly system updates"
+        minute: "0"
+        hour: "5"
+        weekday: "0"
+        user: root
+        job: "/usr/local/bin/system-update.sh >> {{ backup_dir }}/system-update.log 2>&1"

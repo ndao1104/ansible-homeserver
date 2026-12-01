@@ -1,0 +1,17 @@
+
+#!/bin/bash
+set -e
+
+echo "===== System Update Started: $(date) ====="
+
+# Update package lists
+apt update
+
+# Upgrade installed packages
+apt upgrade -y
+
+# Remove unnecessary packages
+apt autoremove -y
+apt autoclean
+
+echo "===== System Update Completed: $(date) ====="
