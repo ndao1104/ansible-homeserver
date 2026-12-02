@@ -214,7 +214,7 @@
     - name: Deploy system update script
       ansible.builtin.template:
         src: system-update.sh.j2
-        dest: /usr/local/bin/system-update.sh
+        dest: "/home/{{  lookup('env', 'USER') }}/system-update.sh"
         owner: root
         group: root
         mode: "0755"
@@ -225,8 +225,8 @@
         minute: "0"
         hour: "5"
         user: root
-        job: "/usr/local/bin/system-update.sh >> {{ backup_dir }}/system-update.log 2>&1"
-        
+        job: "/home/{{  lookup('env', 'USER') }}/system-update.sh >> {{ backup_dir }}/system-update.log 2>&1"
+
   handlers:
     - name: Restart systemd-logind
       ansible.builtin.systemd:
