@@ -208,19 +208,6 @@
         user: "{{  lookup('env', 'USER') }}"
         job: "/home/{{  lookup('env', 'USER') }}/backup-opencloud.sh >> {{ backup_dir }}/backup.log 2>&1"
 
-  handlers:
-    - name: Restart systemd-logind
-      ansible.builtin.systemd:
-        name: systemd-logind
-        state: restarted
-
-    - name: Restart systemd-resolved
-      ansible.builtin.systemd:
-        name: systemd-resolved
-        state: restarted
-
-      
-
     # ---------------------------------------------------------------
     # 6. Automatic system updates
     # ---------------------------------------------------------------
@@ -232,10 +219,23 @@
         group: root
         mode: "0755"
 
-    - name: Schedule weekly system updates
+    - name: Schedule daily system updates
       ansible.builtin.cron:
-        name: "Weekly system updates"
+        name: "Daily system updates"
         minute: "0"
         hour: "5"
         user: root
         job: "/usr/local/bin/system-update.sh >> {{ backup_dir }}/system-update.log 2>&1"
+        
+  handlers:
+    - name: Restart systemd-logind
+      ansible.builtin.systemd:
+        name: systemd-logind
+        state: restarted
+
+    - name: Restart systemd-resolved
+      ansible.builtin.systemd:
+        name: systemd-resolved
+        state: restarted
+
+    
