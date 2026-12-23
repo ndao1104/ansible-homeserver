@@ -70,7 +70,9 @@
         dest: /etc/resolv.conf
         state: link
         force: true
-
+    - name: Apply pending restarts now
+      ansible.builtin.meta: flush_handlers
+      
     # ---------------------------------------------------------------
     # 4. Deploy the Docker stack
     # ---------------------------------------------------------------
