@@ -5,7 +5,7 @@ cd {{ docker_dir }}
 docker compose exec -T paperless-db pg_dump -U paperless paperless > {{ backup_dir }}/paperless-db-$(date +%F).sql
 
 # Stop Paperless so files aren't mid-write during tar
-docker compose stop paperless
+docker compose stop paperless-webserver
 
 tar -czvf {{ backup_dir }}/paperless-$(date +%F).tar.gz \
   paperless-data \
@@ -13,7 +13,7 @@ tar -czvf {{ backup_dir }}/paperless-$(date +%F).tar.gz \
   paperless-export \
   {{ backup_dir }}/paperless-db-$(date +%F).sql
 
-docker compose start paperless
+docker compose start paperless-webserver
 
 # Clean up the loose .sql file now that it's inside the tarball
 rm {{ backup_dir }}/paperless-db-$(date +%F).sql
