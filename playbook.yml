@@ -265,4 +265,9 @@
         name: systemd-resolved
         state: restarted
 
+    - name: Restart acpid
+      ansible.builtin.systemd:
+        name: acpid
+        state: restarted
+
     
