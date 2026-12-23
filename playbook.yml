@@ -31,6 +31,31 @@
         line: "HandleLidSwitchDocked=ignore"
       notify: Restart systemd-logind
 
+    - name: Install acpid
+      ansible.builtin.apt:
+        name: acpid
+        state: present
+        update_cache: true
+
+    - name: Deploy lid backlight script
+      ansible.builtin.copy:
+        dest: /etc/acpi/lid.sh
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          if grep -q closed /proc/acpi/button/lid/*/state; then v=4; else v=0; fi
+          for f in /sys/class/backlight/*/bl_power; do echo "$v" > "$f"; done
+      notify: Restart acpid
+
+    - name: Deploy lid event rule
+      ansible.builtin.copy:
+        dest: /etc/acpi/events/lid
+        mode: "0644"
+        content: |
+          event=button/lid.*
+          action=/etc/acpi/lid.sh
+      notify: Restart acpid
+
     # ---------------------------------------------------------------
     # 2. Docker installation
     # ---------------------------------------------------------------
@@ -72,7 +97,7 @@
         force: true
     - name: Apply pending restarts now
       ansible.builtin.meta: flush_handlers
-      
+
     # ---------------------------------------------------------------
     # 4. Deploy the Docker stack
     # ---------------------------------------------------------------
