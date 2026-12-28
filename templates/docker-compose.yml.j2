@@ -28,7 +28,7 @@ services:
       - "443:443"
       - "3000:3000"
       - "3100:3100"
-      - "3200:3200"
+      - "9200:9200"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
       - ./caddy-data:/data
@@ -199,7 +199,7 @@ services:
     restart: unless-stopped
     entrypoint: ["/bin/sh"]
     command: ["-c", "opencloud init --insecure no || true; opencloud server"]
-    
+
     volumes:
       - ./opencloud-config:/etc/opencloud
       - ./opencloud-data:/var/lib/opencloud
@@ -209,11 +209,11 @@ services:
       OC_DOMAIN: "{{ tailscale_hostname }}"
       OC_CONFIG_DIR: /etc/opencloud
       OC_DATA_DIR: /var/lib/opencloud
-      OC_URL: "https://{{ tailscale_hostname }}:3200"
+      OC_URL: "https://{{ tailscale_hostname }}:9200"
       OC_JWT_SECRET: "{{ opencloud_jwt_secret }}"
       OC_TRANSFER_SECRET: "{{ opencloud_transfer_secret }}"
       OC_MACHINE_AUTH_API_KEY: "{{ opencloud_machine_auth_key }}"
-      PROXY_HTTP_ADDR: "0.0.0.0:3200"
+      PROXY_HTTP_ADDR: "0.0.0.0:9200"
       PROXY_TLS: "false"
       IDM_ADMIN_PASSWORD: "{{ opencloud_admin_password }}"
 

@@ -35,9 +35,9 @@ https://{{ tailscale_hostname }}:3100 {
     reverse_proxy uptime-kuma:3001
 }
 
-https://{{ tailscale_hostname }}:3200 {
+https://{{ tailscale_hostname }}:9200 {
     tls /certs/{{ tailscale_hostname }}.crt /certs/{{ tailscale_hostname }}.key
-    reverse_proxy opencloud:3200
+    reverse_proxy opencloud:9200
 }
 
 
