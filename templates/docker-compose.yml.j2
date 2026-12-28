@@ -197,7 +197,9 @@ services:
     image: opencloudeu/opencloud:2
     container_name: opencloud
     restart: unless-stopped
-
+    entrypoint: ["/bin/sh"]
+    command: ["-c", "opencloud init --insecure no || true; opencloud server"]
+    
     volumes:
       - ./opencloud-config:/etc/opencloud
       - ./opencloud-data:/var/lib/opencloud
